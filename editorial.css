@@ -613,7 +613,7 @@ html[data-theme="dark"] { --bg: #171716; --ink: #f5f4f0; --muted: #bdbcb6; }
 .section-ink-visible .section-ink-crew {
   animation: ink-crew-peek .56s var(--ease) calc(var(--word-delay) + .42s) both;
 }
-.portfolio-footer .section-ink-crew, .portfolio-footer .section-ink-crew::before, .portfolio-footer .section-ink-crew::after {
+.site-footer .section-ink-crew, .site-footer .section-ink-crew::before, .site-footer .section-ink-crew::after {
   background: #141414;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
