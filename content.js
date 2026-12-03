@@ -5,8 +5,8 @@ window.PORTFOLIO = {
   portraits: { hero: 'assets/ankush-portrait.webp', biography: '', footer: 'assets/ankush-portrait.webp' },
   skills: [
     {title: 'Programming Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'C++']},
-    {title: 'Frameworks and Web', items: ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'WebAssembly']},
-    {title: 'Databases and Developer Tools', items: ['PostgreSQL', 'MySQL', 'Git', 'GitHub', 'Vitest', 'Unix fundamentals']},
+    {title: 'Frameworks and Web', items: ['React', 'Next.js', 'Node.js', 'Fastify', 'HTML5', 'CSS3', 'Tailwind CSS', 'WebAssembly']},
+    {title: 'Databases and Developer Tools', items: ['PostgreSQL', 'Redis', 'Prisma', 'BullMQ', 'Stripe API', 'Docker', 'MySQL', 'Git', 'GitHub', 'Vitest', 'Unix fundamentals']},
     {title: 'Data and Statistics', items: ['Data analysis', 'Python statistics', 'Probability distributions', 'Statistical inference', 'Machine learning fundamentals']}
   ],
   certificates: [
@@ -82,6 +82,22 @@ window.PORTFOLIO = {
   }
 ],
   projects: [
+    {
+      id: 'subtrack', title: 'SubTrack', category: 'FULL-STACK SAAS / FINTECH', featured: true,
+      status: 'Live deployment · source available',
+      short: 'Unified subscription, mobile recharge & utility bill tracker with idempotent Stripe billing and 7d/3d/due-date email alerts.',
+      description: 'A full-stack SaaS built with Next.js, Fastify, PostgreSQL (Prisma), and Redis (BullMQ). Tracks OTT subscriptions, 28-day mobile recharges, and utility bills with split-cost math, wasted-spend insights, UPI QR payments, and automated email reminders.',
+      tech: ['Next.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe', 'Tailwind CSS', 'Docker'],
+      github: 'https://github.com/codedbyroy/subtrack',
+      demo: 'https://subtrack-ochre.vercel.app',
+      screenshots: [
+        {src: 'assets/subtrack/landing.jpg', caption: 'Interactive landing & live card stack', alt: 'SubTrack landing page with animated typing headline and interactive card stack'},
+        {src: 'assets/subtrack/dashboard.jpg', caption: 'Fintech command center & spend analytics', alt: 'SubTrack dashboard showing monthly burn, split savings, wasted spend, and category charts'},
+        {src: 'assets/subtrack/items.jpg', caption: 'Recurring items, split costs & UPI actions', alt: 'SubTrack recurring items grid with hover glow, mark as paid, and Pay via UPI actions'}
+      ],
+      flow: ['Sign up & add subscriptions, bills, or 28d recharges', 'Auto-categorize & compute split-cost / wasted-spend insights', 'Send 7d / 3d / due-date email alerts & UPI QR links', 'Upgrade via idempotent Stripe checkout & webhooks'],
+      detail: 'Uses 15-minute JWT access tokens with HTTP-only refresh-token rotation and Redis family reuse revocation. Stripe webhooks are deduplicated by stripeEventId inside Prisma transactions, and BullMQ reminder scans lock (recurringItemId, dueAt, windowDays) in ReminderLog.'
+    },
     {
       id: 'marketpulse', title: 'MarketPulse', category: 'BACKEND / API MONITORING', featured: true,
       status: 'Project · source available',
