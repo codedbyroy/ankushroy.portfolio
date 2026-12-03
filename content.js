@@ -99,22 +99,13 @@ window.PORTFOLIO = {
       detail: 'Uses 15-minute JWT access tokens with HTTP-only refresh-token rotation and Redis family reuse revocation. Stripe webhooks are deduplicated by stripeEventId inside Prisma transactions, and BullMQ reminder scans lock (recurringItemId, dueAt, windowDays) in ReminderLog.'
     },
     {
-      id: 'marketpulse', title: 'MarketPulse', category: 'BACKEND / API MONITORING', featured: true,
-      status: 'Project · source available',
-      short: 'Tracks availability, latency, and incidents for financial APIs.',
-      description: 'An asynchronous FastAPI service runs scheduled health checks. A Next.js dashboard uses data stored in PostgreSQL to show uptime, latency, and incident history.',
-      tech: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'TypeScript'],
-      github: 'https://github.com/codedbyroy/MarketPulse',
-      flow: ['Run scheduled health checks', 'Store monitoring results in PostgreSQL', 'Show uptime and incidents in the dashboard'],
-      detail: 'Backend tests cover failure and recovery transitions.'
-    },
-    {
       id: 'nest', title: 'NEST', category: 'EMBEDDED SYSTEMS / SIMULATION', featured: true,
-      status: 'Prototype · simulation results',
+      status: 'Live deployment · prototype',
       short: 'Occupancy-aware classroom lighting and fan control with an ESP32 and a browser simulation.',
       description: 'An intelligent classroom energy management prototype. An ESP32 evaluates local PIR signals, applies a configurable grace period, and issues a warning before switching a zone off. The browser dashboard models building occupancy, installation cost, and payback.',
       tech: ['ESP32','C++','Arduino','PIR sensors','Python','JavaScript'],
       github: 'https://github.com/codedbyroy/NEST',
+      demo: 'https://nest-dashboard-roy.leggeth069.workers.dev/',
       screenshotSize: {width: 2560, height: 1664},
       screenshots: [
         {src: 'assets/nest/overview.png', caption: 'Simulated building overview', alt: 'Four-floor building model showing simulated occupancy and lighting by zone'},
@@ -124,21 +115,6 @@ window.PORTFOLIO = {
       ],
       flow: ['PIR occupancy signals','C++ decision engine','Browser simulation and dashboard'],
       detail: 'The decision core is tested outside the hardware. A JavaScript port is checked against traces from the C++ implementation. Scenario analysis, energy estimates, and payback are simulated. The firmware defaults to dry-run and bench validation is pending. The optional environmental model is experimental.'
-    },
-    {
-      id: 'chesslens', title: 'ChessLens', category: 'ALGORITHMS / BROWSER ENGINEERING', featured: true,
-      status: 'Browser application · source available',
-      short: 'Stockfish-powered chess review with asynchronous evaluation and interactive analysis.',
-      description: 'A chess analysis application that runs engine evaluation in the browser. It turns scores into move classifications, accuracy summaries, and an interactive evaluation graph.',
-      tech: ['Next.js','TypeScript','React','Stockfish','WebAssembly','Web Workers','Vitest'],
-      github: 'https://github.com/codedbyroy/chess-game-review',
-      screenshotSize: {width: 2560, height: 1664},
-      screenshots: [
-        {src: 'assets/chesslens/board-analysis.png', caption: 'Board and engine analysis', alt: 'Chessboard alongside the Stockfish review controls and evaluation graph'},
-        {src: 'assets/chesslens/review-breakdown.png', caption: 'Game review breakdown', alt: 'Game review summary with player accuracy, move classifications, feedback, and history'}
-      ],
-      flow: ['Import a game','Evaluate positions in a Web Worker','Review scores and move classifications'],
-      detail: 'The worker separates engine computation from the React interface. The engine service exchanges UCI messages asynchronously. Vitest tests cover scoring, engine protocol parsing, and game-analysis edge cases.'
     },
     {
       id: 'agent-automation', title: 'Agent Automation', category: 'AI ORCHESTRATION / SOFTWARE DELIVERY',
@@ -181,21 +157,6 @@ window.PORTFOLIO = {
       ],
       flow: ['Transaction form','Transaction service','AsyncStorage or Firestore'],
       detail: 'Demo mode persists transaction records in AsyncStorage without Firebase credentials. Configured cloud mode writes to Firestore and uses listeners to update the interface. The UI also checks category spending against budget thresholds.'
-    },
-    {
-      id: 'neonvault', title: 'NeonVault Store', category: 'FRONTEND / E-COMMERCE',
-      status: 'Storefront prototype · local catalog',
-      short: 'A responsive storefront with product filters, sorting, and a persistent browser cart.',
-      description: 'A Next.js storefront for anime collectibles. It supports category filters, price and rating sorting, product pages, and cart controls.',
-      tech: ['Next.js','React','JavaScript','CSS Modules','Context API'],
-      github: 'https://github.com/codedbyroy/vibe/tree/main/web/neonvault-store',
-      preview: {
-        src: 'assets/neonvault-store.png',
-        alt: 'NeonVault Store homepage with collection navigation and a dark anime collectibles storefront',
-        caption: 'NeonVault storefront prototype'
-      },
-      flow: ['Local product catalog','Filter and sort','Cart reducer and browser storage'],
-      detail: 'Product listings and product detail routes share catalog data. Cart actions are handled by a reducer exposed through React Context. The browser stores cart state between visits.'
     },
     {
       id: 'brief', title: 'Brief', category: 'BACKEND / EDGE DEPLOYMENT',
