@@ -174,7 +174,7 @@ window.PORTFOLIO = {
   timeline: [
     {label:'Education', period:'2020–2023', title:'Diploma in Computer Science and Engineering', details:'Government Polytechnic Muzaffarpur · CGPA 7.96'},
     {label:'Industrial Training', period:'Dec 2022–Jan 2023', title:'Industrial Training Intern', details:'Tsuyo Manufacturing Pvt. Ltd. · Studied AI, machine learning, and IoT applications for electric vehicles.'},
-    {label:'Education', period:'2024–2027', title:'B.Tech in Computer Science Engineering', details:'Cambridge Institute of Technology, Bengaluru · CGPA 7.52'},
+    {label:'Education', period:'2024–2027', title:'B.E. in Information Science & Engineering', details:'Cambridge Institute of Technology, Bengaluru · CGPA 7.52'},
     {label:'Next Role', period:'Open to work', title:'My first software developer role', details:'Seeking graduate and internship opportunities in software development, frontend, or full-stack development.', future:true}
   ]
 };
