@@ -5,9 +5,10 @@ window.PORTFOLIO = {
   portraits: { hero: 'assets/ankush-portrait.webp', biography: '', footer: 'assets/ankush-portrait.webp' },
   skills: [
     {title: 'Programming Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'C++']},
-    {title: 'Frameworks and Web', items: ['React', 'Next.js', 'Node.js', 'Fastify', 'HTML5', 'CSS3', 'Tailwind CSS', 'WebAssembly']},
-    {title: 'Databases and Developer Tools', items: ['PostgreSQL', 'Redis', 'Prisma', 'BullMQ', 'Stripe API', 'Docker', 'MySQL', 'Git', 'GitHub', 'Vitest', 'Unix fundamentals']},
-    {title: 'Data and Statistics', items: ['Data analysis', 'Python statistics', 'Probability distributions', 'Statistical inference', 'Machine learning fundamentals']}
+    {title: 'Frameworks and Web', items: ['React', 'Next.js', 'Node.js', 'Fastify', 'FastAPI', 'LangGraph', 'HTML5', 'CSS3', 'Tailwind CSS', 'WebAssembly']},
+    {title: 'Databases and Developer Tools', items: ['PostgreSQL', 'SQLite', 'Redis', 'Prisma', 'BullMQ', 'Stripe API', 'MCP', 'Docker', 'MySQL', 'Git', 'GitHub', 'Pytest', 'GitHub Actions', 'Vitest', 'Unix fundamentals']},
+    {title: 'Data and Statistics', items: ['Data analysis', 'Python statistics', 'Probability distributions', 'Statistical inference', 'Machine learning fundamentals']},
+    {title: 'Applied AI & Agents', items: ['LangGraph', 'Model Context Protocol (MCP)', 'Gemini API', 'Human-in-the-Loop', 'Prompt Injection Defense', 'Offline Evals']}
   ],
   certificates: [
   {
@@ -97,6 +98,21 @@ window.PORTFOLIO = {
       ],
       flow: ['Sign up & add subscriptions, bills, or 28d recharges', 'Auto-categorize & compute split-cost / wasted-spend insights', 'Send 7d / 3d / due-date email alerts & UPI QR links', 'Upgrade via idempotent Stripe checkout & webhooks'],
       detail: 'Uses 15-minute JWT access tokens with HTTP-only refresh-token rotation and Redis family reuse revocation. Stripe webhooks are deduplicated by stripeEventId inside Prisma transactions, and BullMQ reminder scans lock (recurringItemId, dueAt, windowDays) in ReminderLog.'
+    },
+    {
+      id: 'dual-agent-architecture', title: 'Dual-Agent Architecture', category: 'AI AGENTS / BACKEND SYSTEMS', featured: true,
+      status: '59 pytest tests · GitHub CI · Approval UI',
+      short: 'Two production-patterned AI agents (TriageGuard & JobScout) sharing a Gemini model router, token-bucket rate limiter, SQLite cache, and atomic USD budget tracker.',
+      description: 'Built with Python 3.12, FastAPI, LangGraph, and MCP. TriageGuard ingests support tickets, queries an MCP tool server (search_kb, check_order_status), pauses at a 24h SQLite/Postgres interrupt() for human approval, and enforces prompt-injection and loop-detection guardrails. JobScout runs an APScheduler pipeline with zero-LLM RSS/JSON discovery, fenced SQLite leases, and no-fabrication resume tailoring.',
+      tech: ['Python', 'FastAPI', 'LangGraph', 'MCP', 'SQLite', 'PostgreSQL', 'APScheduler', 'Docker', 'Pytest', 'GitHub Actions'],
+      github: 'https://github.com/codedbyroy/dual-agent-architecture',
+      screenshots: [
+        {src: 'assets/dual-agent/inbox-overview.png', caption: 'Ticket inbox overview', alt: 'TriageGuard ticket inbox overview'},
+        {src: 'assets/dual-agent/pending-approval.jpg', caption: 'Pending human approval', alt: 'TriageGuard ticket awaiting human approval'},
+        {src: 'assets/dual-agent/ticket-history.png', caption: 'Ticket history', alt: 'TriageGuard ticket history'}
+      ],
+      flow: ['Route FAST vs STRONG Gemini models via config', 'Enrich via MCP stdio tools & guard against injection/loops', 'Pause at persistent 24h interrupt() for human approval', 'Deliver after approval or run JobScout CLI queue'],
+      detail: 'Uses atomic BudgetTracker.reserve()/reconcile() with max_output_tokens capping, token-bucket rate limiting inside tenacity 429 retries, cache-before-budget ordering, and LoopDetector aborting at 3 identical tool calls.'
     },
     {
       id: 'nest', title: 'NEST', category: 'EMBEDDED SYSTEMS / SIMULATION', featured: true,
